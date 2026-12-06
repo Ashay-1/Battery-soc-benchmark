@@ -1,0 +1,6 @@
+pybamm
+numpy
+scipy
+matplotlib
+pandas
+jupyter
