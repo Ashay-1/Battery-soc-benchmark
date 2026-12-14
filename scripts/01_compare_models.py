@@ -13,7 +13,7 @@ import pybamm
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from src.soc import get_soc, get_neg_stoichiometry  # noqa: E402
 
-PARAM_SET = "Chen2020"  # LG M50, NMC811/graphite. Change after the lab meeting if needed.
+PARAM_SET = "Chen2020"  
 C_RATES = [0.1, 0.5, 1, 2]
 MODELS = {
     "SPM": pybamm.lithium_ion.SPM,
@@ -51,7 +51,7 @@ out = "results/figures/01_model_comparison.png"
 fig.savefig(out, dpi=150)
 print(f"Saved {out}")
 
-# Cross-check: coulombic SoC vs negative-electrode stoichiometry (DFN, 1C)
+
 soc = get_soc(dfn_1c, params)
 x_n = get_neg_stoichiometry(dfn_1c)
 print(f"DFN 1C: SoC {soc[0]:.3f} -> {soc[-1]:.3f}, "
